@@ -1,0 +1,253 @@
+/* Scroll Animation Base Styles */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fade In Animations */
+.fade-in {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.fade-in.animated {
+    opacity: 1;
+}
+
+/* Slide Up Animation */
+.slide-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.slide-up.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Slide In From Left */
+.slide-left {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide-left.animated {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Slide In From Right */
+.slide-right {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide-right.animated {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Scale Up Animation */
+.scale-up {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scale-up.animated {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Zoom In Animation */
+.zoom-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.zoom-in.animated {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Rotate In Animation */
+.rotate-in {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.rotate-in.animated {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Flip In Animation */
+.flip-in {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-20deg);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.flip-in.animated {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+/* Bounce In Animation */
+.bounce-in {
+    opacity: 0;
+    transform: scale(0.3);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.bounce-in.animated {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Stagger Animation Delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+.stagger-7 { transition-delay: 0.7s; }
+.stagger-8 { transition-delay: 0.8s; }
+
+/* Specific Element Animations */
+.hero-content .hero-title {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s ease forwards;
+    animation-delay: 0.2s;
+}
+
+.hero-content .hero-subtitle {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s ease forwards;
+    animation-delay: 0.4s;
+}
+
+.hero-content .hero-buttons {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s ease forwards;
+    animation-delay: 0.6s;
+}
+
+.hero-visual {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: zoomInFade 1s ease forwards;
+    animation-delay: 0.8s;
+}
+
+@keyframes slideUpFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomInFade {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Card Hover Enhancements */
+.offering-card,
+.service-card,
+.feature-item,
+.testimonial-card,
+.speciality-card,
+.highlight-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Navbar Animation */
+.navbar {
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Footer Animation */
+.footer {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .animate-on-scroll,
+    .slide-up,
+    .slide-left,
+    .slide-right {
+        transform: translateY(20px);
+    }
+    
+    .animate-on-scroll.animated,
+    .slide-up.animated {
+        transform: translateY(0);
+    }
+    
+    .slide-left.animated,
+    .slide-right.animated {
+        transform: translateX(0);
+    }
+}
+
+/* Reduce Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .animate-on-scroll,
+    .fade-in,
+    .slide-up,
+    .slide-left,
+    .slide-right,
+    .scale-up,
+    .zoom-in,
+    .rotate-in,
+    .flip-in,
+    .bounce-in {
+        opacity: 1;
+        transform: none;
+    }
+}

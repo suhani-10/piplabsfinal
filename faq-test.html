@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Test</title>
+    <style>
+        body {
+            background: #0A0A0A;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 50px;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(111, 184, 74, 0.2);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: #6FB84A;
+            box-shadow: 0 5px 20px rgba(111, 184, 74, 0.2);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            cursor: pointer;
+            user-select: none;
+            width: 100%;
+            background: transparent;
+            border: none;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(111, 184, 74, 0.05);
+        }
+        
+        .faq-question span {
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            flex: 1;
+            transition: color 0.3s ease;
+        }
+        
+        .faq-question:hover span {
+            color: #6FB84A;
+        }
+        
+        .faq-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #6FB84A;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .faq-toggle svg {
+            transition: transform 0.3s ease;
+            color: #000000;
+        }
+        
+        .faq-item.active .faq-toggle svg {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px 30px;
+        }
+        
+        .faq-answer p {
+            color: #94A3B8;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; margin-bottom: 50px;">FAQ Test</h1>
+    
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Question 1: Does this work?</span>
+                <div class="faq-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! This is the answer to question 1. Click the button to toggle this answer.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Question 2: Can I click this?</span>
+                <div class="faq-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p>Absolutely! This is the answer to question 2. The dropdown should work smoothly.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Question 3: Is it working now?</span>
+                <div class="faq-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! This is the answer to question 3. Everything should be functioning properly now.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        console.log('FAQ Test Script Loading...');
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Loaded');
+            
+            const faqItems = document.querySelectorAll('.faq-item');
+            console.log('FAQ Items found:', faqItems.length);
+            
+            faqItems.forEach((item, index) => {
+                const question = item.querySelector('.faq-question');
+                
+                if (question) {
+                    console.log('Adding listener to item', index);
+                    
+                    question.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Clicked item', index);
+                        
+                        const isActive = item.classList.contains('active');
+                        
+                        // Close all items
+                        faqItems.forEach(faq => faq.classList.remove('active'));
+                        
+                        // Open clicked item if it wasn't active
+                        if (!isActive) {
+                            item.classList.add('active');
+                            console.log('Opened item', index);
+                        } else {
+                            console.log('Closed item', index);
+                        }
+                    });
+                }
+            });
+            
+            console.log('FAQ initialization complete');
+        });
+    </script>
+</body>
+</html>

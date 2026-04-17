@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Pip Labs - Master Trading & Get Funded</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="mentor-3d.css">
+</head>
+<body>
+
+    <!-- Giveaway Modal -->
+    <div class="giveaway-overlay" id="giveawayOverlay">
+        <div class="giveaway-modal">
+            <button class="giveaway-close" id="giveawayClose">&times;</button>
+            <div class="giveaway-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                    <path d="M20 12v10H4V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 7H2v5h20V7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 22V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2 class="giveaway-title">Join the <span class="gradient-text">Pip Labs</span> Giveaway!</h2>
+            <p class="giveaway-sub">Enter your details for a chance to win <strong>free access</strong> to our Basics to Advanced Course. Don't miss out!</p>
+            <form class="giveaway-form" id="giveawayForm" onsubmit="submitGiveaway(event)">
+                <input type="text" id="giveawayName" class="giveaway-input" placeholder="Your Name" required />
+                <input type="email" id="giveawayEmail" class="giveaway-input" placeholder="Enter your email" required />
+                <button type="submit" class="giveaway-btn">ENTER GIVEAWAY</button>
+            </form>
+            <p class="giveaway-terms">By entering, you agree to our terms and conditions.</p>
+        </div>
+    </div>
+    <!-- Initial Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="loader-code-bracket" d="M28 20 L12 40 L28 60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path class="loader-code-bracket" d="M52 20 L68 40 L52 60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path class="loader-code-slash" d="M46 16 L34 64" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+            <div class="loader-text">Pip Labs</div>
+            <div class="loader-sub">by Jayant Chaudhary</div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Page Transition Loader -->
+    <div class="transition-loader">
+        <div class="transition-spinner"></div>
+    </div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text"><span class="logo-brand">Pip Labs</span><span class="logo-sub">by Jayant Chaudhary</span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#offerings" class="nav-link">Services</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#offerings" class="btn-nav">Get Started</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="main-title">PIP LABS</span>
+                    <span class="gradient-text">Learn. Trade. Level Up.</span>
+                </h1>
+                <p style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:0.5rem;">by Jayant Chaudhary</p>
+                <p class="hero-subtitle">Unlock your potential in trading with structured learning, real guidance, and a strong community.</p>
+                <div class="hero-buttons">
+                    <a href="#offerings" class="btn btn-primary">Get Started →</a>
+                </div>
+                <p style="margin-top:0.8rem;font-size:0.95rem;color:rgba(255,255,255,0.7);">Join 3500+ traders building consistency</p>
+            </div>
+            <div class="hero-visual">
+                <div class="mentor-images">
+                    <div class="mentor-card single">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop" alt="Mentor">
+                    </div>
+                    <div class="center-logo">TT</div>
+                </div>
+            </div>
+        </div>
+        <div class="scrolling-text">
+            <div class="scrolling-text-inner">
+                <span>Best Trading Experience</span>
+                <span>Expert Mentorship</span>
+                <span>Proven Strategies</span>
+                <span>Get Funded Fast</span>
+                <span>Best Trading Experience</span>
+                <span>Expert Mentorship</span>
+                <span>Proven Strategies</span>
+                <span>Get Funded Fast</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="3500">0</div>
+                    <div class="stat-label">Students Trained</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Hours of Content</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="90">0</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- How To Join Us Section -->
+    <section class="how-to-apply">
+        <div class="container">
+            <div class="apply-header">
+                <span class="apply-tag">COURSES</span>
+                <h2 class="apply-title">How To <span style="color:var(--accent-green)">Join Us</span></h2>
+            </div>
+            <div class="apply-content">
+                <div class="apply-steps">
+                    <div class="apply-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Choose your program</h3>
+                            <p>Browse our courses and choose the program that best fits your trading goals and experience level.</p>
+                        </div>
+                    </div>
+                    <div class="apply-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Complete your enrollment</h3>
+                            <p>Complete the registration process by signing up on the website and making the payment for your desired course.</p>
+                        </div>
+                    </div>
+                    <div class="apply-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Get instant access</h3>
+                            <p>After your payment is verified you will be able to access the course and connect to the team seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="apply-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Join the community &amp; start learning</h3>
+                            <p>Get welcomed into the Pip Labs community and begin your trading journey with full mentor support.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="apply-cta-box">
+                    <div class="brochure-yt-wrapper">
+                        <iframe
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                            title="Pip Labs Introduction"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="offerings" id="offerings">
+        <div class="container">
+            <div class="offerings-header">
+                <span class="offerings-tag">WHAT WE OFFER</span>
+                <h2 class="offerings-title">What We Offer</h2>
+                <p class="offerings-subtitle">Choose the program that fits your goals and start your trading journey with Pip Labs.</p>
+            </div>
+            <div class="offerings-grid">
+                <div class="offering-card" data-tilt style="--bg-image: url('https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800&h=600&fit=crop')">
+                    <div class="offering-image">
+                        <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&h=400&fit=crop" alt="Basics to Advanced Course">
+                        <div class="offering-overlay"></div>
+                    </div>
+                    <div class="offering-content-initial">
+                        <h3>Basics to Advanced Course + VIP Community</h3>
+                        <p>&#8377;4,999 / $55</p>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Basics to Advanced Course + VIP Community</h3>
+                        <p>A complete trading education from the ground up — covering fundamentals to advanced strategies, bundled with exclusive VIP community access.</p>
+                        <p style="font-weight:700;margin-top:0.5rem;">&#8377;4,999 / $55</p>
+                        <a href="course-detail.html?course=basics-advanced" class="offering-btn">ENROLL NOW →</a>
+                    </div>
+                </div>
+                <div class="offering-card" data-tilt style="--bg-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&h=600&fit=crop')">
+                    <div class="offering-image">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop" alt="VIP Community">
+                        <div class="offering-overlay"></div>
+                    </div>
+                    <div class="offering-content-initial">
+                        <h3>VIP Community Access</h3>
+                        <p>&#8377;2,999 / $33</p>
+                    </div>
+                    <div class="offering-content">
+                        <h3>VIP Community Access</h3>
+                        <p>Join an exclusive community of serious traders — get daily insights, trade ideas, live discussions, and direct access to mentors.</p>
+                        <p style="font-weight:700;margin-top:0.5rem;">&#8377;2,999 / $33</p>
+                        <a href="course-detail.html?course=vip-community" class="offering-btn">ENROLL NOW →</a>
+                    </div>
+                </div>
+                <div class="offering-card" data-tilt style="--bg-image: url('https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=800&h=600&fit=crop')">
+                    <div class="offering-image">
+                        <img src="https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=600&h=400&fit=crop" alt="Advanced Profit Mentorship">
+                        <div class="offering-overlay"></div>
+                    </div>
+                    <div class="offering-content-initial">
+                        <h3>Advanced Profit Mentorship Program (Live)</h3>
+                        <p>Coming Soon</p>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Advanced Profit Mentorship Program (Live)</h3>
+                        <p>A live, high-intensity mentorship program designed to take your trading to the next level with real-time guidance and strategy sessions.</p>
+                        <p style="font-weight:700;margin-top:0.5rem;">Coming Soon</p>
+                        <a href="#" class="offering-btn" style="opacity:0.6;pointer-events:none;">COMING SOON</a>
+                    </div>
+                </div>
+                <div class="offering-card" data-tilt style="--bg-image: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&h=600&fit=crop')">
+                    <div class="offering-image">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=400&fit=crop" alt="Live Trading Classes">
+                        <div class="offering-overlay"></div>
+                    </div>
+                    <div class="offering-content-initial">
+                        <h3>Live Trading Classes</h3>
+                        <p>Coming Soon</p>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Live Trading Classes</h3>
+                        <p>Interactive live sessions where you trade alongside the mentor, learn in real market conditions, and get your questions answered instantly.</p>
+                        <p style="font-weight:700;margin-top:0.5rem;">Coming Soon</p>
+                        <a href="#" class="offering-btn" style="opacity:0.6;pointer-events:none;">COMING SOON</a>
+                    </div>
+                </div>
+                <div class="offering-card" data-tilt style="--bg-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop')">
+                    <div class="offering-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop" alt="Trading Workshops">
+                        <div class="offering-overlay"></div>
+                    </div>
+                    <div class="offering-content-initial">
+                        <h3>Trading Workshops / Events</h3>
+                        <p>Coming Soon</p>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Trading Workshops / Events</h3>
+                        <p>Focused workshops and live events covering specific trading topics, market analysis, and networking with fellow traders and professionals.</p>
+                        <p style="font-weight:700;margin-top:0.5rem;">Coming Soon</p>
+                        <a href="#" class="offering-btn" style="opacity:0.6;pointer-events:none;">COMING SOON</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Stats Bubbles Section -->
+    <section class="stats-bubbles">
+        <div class="stats-bubbles-bg"></div>
+        <div class="container">
+            <div class="bubbles-wrapper">
+                <div class="stat-bubble" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="bubble-number">3500+</div>
+                    <div class="bubble-label">Students</div>
+                </div>
+                <div class="stat-bubble" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="bubble-number">50+</div>
+                    <div class="bubble-label">Hours Learning</div>
+                </div>
+                <div class="stat-bubble" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="bubble-number">100%</div>
+                    <div class="bubble-label">Practical Approach</div>
+                </div>
+                <div class="stat-bubble" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="bubble-number">&#128101;</div>
+                    <div class="bubble-label">Active Community</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Specialities Section -->
+    <section class="specialities">
+        <div class="container">
+            <div class="specialities-header">
+                <span class="specialities-tag">WHY US</span>
+                <h2 class="specialities-title">Our Specialities</h2>
+                <p class="specialities-subtitle">At Pip Labs, we focus on simplifying trading and making it practical. 3500+ students trained.</p>
+            </div>
+            <div class="spec-grid">
+                <div class="spec-stat-card spec-stat-card--green">
+                    <div class="spec-stat-number">3500+</div>
+                    <div class="spec-stat-label">Students Trained</div>
+                    <p class="spec-stat-desc">Empowering traders with a practical approach, active community support, and real-world insights.</p>
+                </div>
+                <div class="spec-stat-card spec-stat-card--dark">
+                    <div class="spec-stat-number">50+</div>
+                    <div class="spec-stat-label">Hours of Learning</div>
+                    <p class="spec-stat-desc">Structured content taking you from basics to advanced trading at your own pace.</p>
+                </div>
+                <div class="spec-tags-card">
+                    <div class="spec-tags-label">What You Learn</div>
+                    <div class="spec-tags">
+                        <span class="spec-tag">Technical Analysis</span>
+                        <span class="spec-tag">Risk Management</span>
+                        <span class="spec-tag">Live Trading</span>
+                        <span class="spec-tag">Price Action</span>
+                        <span class="spec-tag">Market Psychology</span>
+                        <span class="spec-tag">Trading Strategies</span>
+                    </div>
+                </div>
+            </div>
+            <div class="spec-feature-row">
+                <div class="spec-feature">
+                    <div class="spec-feature-num">01</div>
+                    <h4>Rapid Growth</h4>
+                    <p>Compound your investment with proven strategies</p>
+                </div>
+                <div class="spec-feature">
+                    <div class="spec-feature-num">02</div>
+                    <h4>Beginner Friendly</h4>
+                    <p>Easy to follow for complete newcomers</p>
+                </div>
+                <div class="spec-feature">
+                    <div class="spec-feature-num">03</div>
+                    <h4>Trending Techniques</h4>
+                    <p>Always updated with the latest strategies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Why Choose Us -->
+    <!-- <section class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why <span class="gradient-text">Choose Us</span></h2>
+                <p class="section-subtitle">What makes us different from the rest</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <h3>Proven Track Record</h3>
+                    <p>Thousands of successful traders trained</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real Market Experience</h3>
+                    <p>Learn from active professional traders</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Comprehensive Curriculum</h3>
+                    <p>From basics to advanced strategies</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Funding Opportunities</h3>
+                    <p>Direct path to funded trading accounts</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Lifetime Support</h3>
+                    <p>Continuous guidance even after completion</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Trading Community</h3>
+                    <p>Network with fellow traders</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Trading Skills -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Master <span class="gradient-text">Trading Skills</span></h2>
+                <p class="section-subtitle">Core competencies you'll develop</p>
+            </div>
+            <div class="skills-content">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Technical Analysis</span>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Risk Management</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Price Action Trading</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="88"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Market Psychology</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Trading Strategy Development</span>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="92"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2 class="testimonials-mega-title">TESTIMONIALS</h2>
+            </div>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <!-- Set 1 -->
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Bhai Jayant ka course lene ke baad meri trading completely badal gayi. Pehle toh bas loss hi hota tha, ab consistently profit aa raha hai. Live sessions mein jo clarity milti hai woh kisi book mein nahi milti. Highly recommend karta hoon!</p>
+                    <div class="t-author">
+                        <img src="man1.jpeg" alt="Arjun Mehta">
+                        <div><h4>ARJUN MEHTA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Thank you so much Jayant for changing my life. I have successfully taken out multiple payouts from prop firms thanks to your guidance and support. The live trading sessions were especially helpful in grasping everything quickly. Big thanks to you and the entire Pip Labs team.</p>
+                    <div class="t-author">
+                        <img src="man2.jpeg" alt="Sumit Jayant">
+                        <div><h4>SUMIT JAYANT</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Honestly Jayant sir ne jo concepts explain kiye, woh itne simple aur clear the ki mujhe samajh aa gaya pehli baar mein hi. SMC aur ICT ke baare mein itna depth mein koi nahi padhata. Community bhi bahut active hai, doubts turant clear ho jaate hain.</p>
+                    <div class="t-author">
+                        <img src="woman1.jpeg" alt="Priya Nair">
+                        <div><h4>PRIYA NAIR</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">My overall experience has been amazing. Every session with Jayant was packed with knowledge and kept things engaging. He is always available to clear doubts. Beyond the learning, I found a genuinely supportive community that has my back. Truly glad to be part of Pip Labs.</p>
+                    <div class="t-author">
+                        <img src="woman2.jpeg" alt="Dakshita Bhatia">
+                        <div><h4>DAKSHITA BHATIA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Yaar seedha bolunga — Jayant ka course lene se pehle mujhe lagta tha trading sirf luck hai. Ab samajh aaya ki yeh ek skill hai. Risk management aur psychology pe jo focus hai woh game changer hai. Ek baar zaroor try karo.</p>
+                    <div class="t-author">
+                        <img src="man3.jpeg" alt="Rahul Verma">
+                        <div><h4>RAHUL VERMA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Joining Pip Labs was the best decision I made for my trading career. Jayant explains everything so clearly — from basics to advanced SMC. I went from blowing accounts to passing my first prop firm challenge. The community support is unreal!</p>
+                    <div class="t-author">
+                        <img src="man4.jpeg" alt="Avishi Kapoor">
+                        <div><h4>AVISHI KAPOOR</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <!-- Set 2 (exact duplicate for seamless loop) -->
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Bhai Jayant ka course lene ke baad meri trading completely badal gayi. Pehle toh bas loss hi hota tha, ab consistently profit aa raha hai. Live sessions mein jo clarity milti hai woh kisi book mein nahi milti. Highly recommend karta hoon!</p>
+                    <div class="t-author">
+                        <img src="man1.jpeg" alt="Arjun Mehta">
+                        <div><h4>ARJUN MEHTA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Thank you so much Jayant for changing my life. I have successfully taken out multiple payouts from prop firms thanks to your guidance and support. The live trading sessions were especially helpful in grasping everything quickly. Big thanks to you and the entire Pip Labs team.</p>
+                    <div class="t-author">
+                        <img src="man2.jpeg" alt="Sumit Jayant">
+                        <div><h4>SUMIT JAYANT</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Honestly Jayant sir ne jo concepts explain kiye, woh itne simple aur clear the ki mujhe samajh aa gaya pehli baar mein hi. SMC aur ICT ke baare mein itna depth mein koi nahi padhata. Community bhi bahut active hai, doubts turant clear ho jaate hain.</p>
+                    <div class="t-author">
+                        <img src="woman1.jpeg" alt="Priya Nair">
+                        <div><h4>PRIYA NAIR</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">My overall experience has been amazing. Every session with Jayant was packed with knowledge and kept things engaging. He is always available to clear doubts. Beyond the learning, I found a genuinely supportive community that has my back. Truly glad to be part of Pip Labs.</p>
+                    <div class="t-author">
+                        <img src="woman2.jpeg" alt="Dakshita Bhatia">
+                        <div><h4>DAKSHITA BHATIA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Yaar seedha bolunga — Jayant ka course lene se pehle mujhe lagta tha trading sirf luck hai. Ab samajh aaya ki yeh ek skill hai. Risk management aur psychology pe jo focus hai woh game changer hai. Ek baar zaroor try karo.</p>
+                    <div class="t-author">
+                        <img src="man3.jpeg" alt="Rahul Verma">
+                        <div><h4>RAHUL VERMA</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+                <div class="t-card">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">Joining Pip Labs was the best decision I made for my trading career. Jayant explains everything so clearly — from basics to advanced SMC. I went from blowing accounts to passing my first prop firm challenge. The community support is unreal!</p>
+                    <div class="t-author">
+                        <img src="man4.jpeg" alt="Avishi Kapoor">
+                        <div><h4>AVISHI KAPOOR</h4><span>STUDENT</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Mentor Section -->
+    <section class="mentor-section">
+        <div class="mentor-bg-animation"></div>
+        <div class="container">
+            <div class="mentor-header">
+                <span class="mentor-tag">MENTORS</span>
+                <h2 class="mentor-title">Say Hello To Our Mentor</h2>
+                <p class="mentor-subtitle">Get ready to meet the faces behind the magic, the dreamers, the doers, and the unstoppable force driving our success.</p>
+            </div>
+            <div class="mentor-showcase">
+                <div class="mentor-photo-col">
+                    <div class="mentor-photo-frame">
+                        <div class="mentor-glow"></div>
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop" alt="Jayant Chaudhary" class="mentor-image">
+                        <div class="mentor-photo-badge">6+ Years Experience</div>
+                    </div>
+                </div>
+                <div class="mentor-info-col">
+                    <span class="mentor-info-tag">FOUNDER & MENTOR</span>
+                    <h3 class="mentor-name">Jayant Chaudhary</h3>
+                    <div class="mentor-divider"></div>
+                    <p class="mentor-bio">Trading in the markets since 6+ years. I am deeply passionate about trading &amp; dedicated my career into mastering it. My specialization is 3 crucial areas — personal strategy development, advanced technicals &amp; risk management which are essential for successful trading.</p>
+                    <p class="mentor-bio">My mantra is to treat trading like a business. This approach prevents excessive emotional highs from profits and demoralizing lows from losses. My goal is to guide all my students towards achieving financial freedom through informed trading decisions.</p>
+                    <div class="mentor-stats-row">
+                        <div class="mentor-stat"><span class="mentor-stat-num">6+</span><span class="mentor-stat-label">Years Trading</span></div>
+                        <div class="mentor-stat"><span class="mentor-stat-num">500+</span><span class="mentor-stat-label">Students</span></div>
+                        <div class="mentor-stat"><span class="mentor-stat-num">3</span><span class="mentor-stat-label">Specializations</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <div class="float-element element-1"></div>
+            <div class="float-element element-2"></div>
+            <div class="float-element element-3"></div>
+            <div class="float-element element-4"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-header">
+                <span class="faq-tag">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="faq-title">Got Questions?<br>We've Got Answers!</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is Pip Labs?</span>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Pip Labs is a trading education &amp; community platform built to simplify trading and make it practical for everyone. Founded by Jayant Chaudhary, we combine structured learning, real mentorship, and an active community to help traders at every level build consistency and confidence in the markets.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Who is this for?</span>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Pip Labs is designed for beginners who are just starting out and for improving traders who want to sharpen their edge. Whether you have zero experience or have been trading for a while without consistent results, our programs are structured to meet you where you are and take you further.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What do we offer?</span>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer a range of programs including our Basics to Advanced Course, VIP Community Access, Advanced Profit Mentorship (Live), Live Trading Classes, and Trading Workshops &amp; Events. Each program is designed to give you practical knowledge, real guidance, and a strong support system to grow as a trader.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is there support available?</span>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, continuous support is a core part of what we do at Pip Labs. Once you join, you get access to our active community where mentors and fellow traders are always available. Whether you have a doubt about a trade, a concept, or need guidance on your journey — we've got your back at every step.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I get started?</span>
+                        <div class="faq-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Getting started is simple — just choose the program that fits your goals and complete your enrollment. Once enrolled, you get instant access to your course content and are welcomed into the Pip Labs community. Not sure which program is right for you? Fill out the contact form and we'll help you decide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <!-- <section class="cta">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Trading Career?</h2>
+                <p>Join thousands of successful traders who started their journey with us</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary btn-large">Start Your Journey</a>
+                    <a href="#" class="btn btn-secondary btn-large">Schedule a Call</a>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="contact-form-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">New to <span class="gradient-text">Trading?</span></h2>
+            </div>
+            <div class="contact-form-wrapper">
+                <!-- LEFT -->
+                <div class="contact-form-left">
+                    <div class="contact-form-perks">
+                        <div class="contact-perk"><span class="perk-dot"></span>Free guidance call</div>
+                        <div class="contact-perk"><span class="perk-dot"></span>No prior experience needed</div>
+                        <div class="contact-perk"><span class="perk-dot"></span>3500+ students already inside</div>
+                    </div>
+                    <div class="contact-form-bottom">
+                        <p class="contact-form-sub">Take the first step. Fill in your details and we'll get you started on the right path.</p>
+                        <a href="https://wa.me/9142756266?text=Hi%20Jayant%2C%20I%20would%20like%20to%20book%20a%20free%20guidance%20call%20with%20you." target="_blank" class="contact-call-btn">Book a free call</a>
+                    </div>
+                </div>
+                <!-- RIGHT -->
+                <div class="contact-form-right">
+                    <form class="pip-form" id="contactForm" onsubmit="submitContact(event)">
+                        <div class="pip-form-group">
+                            <label class="pip-label">Program</label>
+                            <div class="pip-chips">
+                                <button type="button" class="pip-chip">Basics + VIP</button>
+                                <button type="button" class="pip-chip">VIP Community</button>
+                                <button type="button" class="pip-chip">Mentorship</button>
+                                <button type="button" class="pip-chip">Workshops</button>
+                            </div>
+                        </div>
+                        <!-- <div class="pip-form-group">
+                            <label class="pip-label">Budget</label>
+                            <div class="pip-chips">
+                                <button type="button" class="pip-chip">Under ₹3k</button>
+                                <button type="button" class="pip-chip">₹3k – ₹5k</button>
+                                <button type="button" class="pip-chip">Above ₹5k</button>
+                            </div>
+                        </div> -->
+                        <div class="pip-form-row">
+                            <div class="pip-form-group">
+                                <label class="pip-label">Your Name*</label>
+                                <input type="text" id="contactName" class="pip-input" placeholder="" required />
+                            </div>
+                            <div class="pip-form-group">
+                                <label class="pip-label">Email*</label>
+                                <input type="email" id="contactEmail" class="pip-input" placeholder="" required />
+                            </div>
+                        </div>
+                        <div class="pip-form-group">
+                            <label class="pip-label">Phone Number*</label>
+                            <input type="tel" id="contactPhone" class="pip-input" placeholder="" required />
+                        </div>
+                        <div class="pip-form-group">
+                            <label class="pip-label">Message (optional)</label>
+                            <textarea id="contactMessage" class="pip-input pip-textarea" rows="3" placeholder="Tell us anything..."></textarea>
+                        </div>
+                        <button type="submit" class="pip-form-btn">Get Started &rarr;</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+
+            <!-- BIG BRAND NAME -->
+            <div class="footer-brand-row">
+                <span class="footer-brand">Let's <span style="color:var(--accent-green);">Talk</span></span>
+            </div>
+
+            <!-- 4 COLUMN LINKS -->
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h5 class="footer-col-title">NAVIGATE</h5>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#offerings">Courses</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Why Us</a></li>
+                        <li><a href="#testimonials">Mentors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">SOCIALS</h5>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                        <li><a href="#">Telegram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">LEGAL</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms &amp; Conditions</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">CONTACT</h5>
+                    <ul>
+                        <li><a href="mailto:tradingtiers@gmail.com">tradingtiers@gmail.com</a></li>
+                        <li><a href="tel:+917428833927">+91 7428833927</a></li>
+                        <li><a href="tel:+919267904014">+91 9267904014</a></li>
+                        <li><a href="#">WhatsApp Us</a></li>
+                        <li><p>221, Ground Floor, Okhla Phase 3,<br>New Delhi, 110020</p></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BOTTOM BAR -->
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; Jayant FX LLP. All Rights Reserved</p>
+                <p class="footer-tagline">&#9733; WE ARE <strong>PIP LABS</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Elements -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script src="script.js"></script>
+    <script>
+        const FORMS_URL = "https://script.google.com/macros/s/AKfycbzyfgjL66daVKbFqOdBPwzTfIkHAjmcLTe_LhO1c3qNaTA15cxJv0OhpKOxKjJulL889Q/exec";
+
+        function setFormStatus(id, html) {
+            let el = document.getElementById(id);
+            if (!el) {
+                el = document.createElement('p');
+                el.id = id;
+                el.style.cssText = 'margin-top:10px;font-size:0.9rem;font-weight:600;text-align:center;';
+            }
+            el.innerHTML = html;
+            return el;
+        }
+
+        function submitGiveaway(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const form = e.target;
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+            const status = setFormStatus('giveawayStatus', '⏳ Sending your entry...');
+            status.style.color = '#aaa';
+            form.appendChild(status);
+            fetch(FORMS_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    formType: "giveaway",
+                    name: document.getElementById('giveawayName').value,
+                    email: document.getElementById('giveawayEmail').value
+                })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    status.style.color = '#4ade80';
+                    status.innerHTML = '🎉 You\'re in! Good luck!';
+                    setTimeout(() => document.getElementById('giveawayOverlay').classList.remove('active'), 1800);
+                } else {
+                    throw new Error();
+                }
+            })
+            .catch(() => {
+                status.style.color = '#f87171';
+                status.innerHTML = '❌ Something went wrong. Please try again.';
+                btn.disabled = false;
+                btn.textContent = 'ENTER GIVEAWAY';
+            });
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const form = e.target;
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            const status = setFormStatus('contactStatus', '⏳ Sending your details...');
+            status.style.color = '#aaa';
+            form.appendChild(status);
+            const chips = document.querySelectorAll('.pip-chips');
+            const program = chips[0].querySelector('.pip-chip.active')?.textContent || '';
+            const budget  = chips[1].querySelector('.pip-chip.active')?.textContent || '';
+            fetch(FORMS_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    formType: "contact",
+                    program, budget,
+                    name:    document.getElementById('contactName').value,
+                    email:   document.getElementById('contactEmail').value,
+                    phone:   document.getElementById('contactPhone').value,
+                    message: document.getElementById('contactMessage').value
+                })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    status.style.color = '#4ade80';
+                    status.innerHTML = '✅ Got it! We\'ll reach out to you soon.';
+                    form.reset();
+                    document.querySelectorAll('.pip-chip').forEach(c => c.classList.remove('active'));
+                    btn.textContent = 'Get Started →';
+                    btn.disabled = false;
+                } else {
+                    throw new Error();
+                }
+            })
+            .catch(() => {
+                status.style.color = '#f87171';
+                status.innerHTML = '❌ Something went wrong. Please try again.';
+                btn.disabled = false;
+                btn.textContent = 'Get Started →';
+            });
+        }
+    </script>
+    <script>
+        // Chip toggle
+        document.querySelectorAll('.pip-chips').forEach(group => {
+            group.querySelectorAll('.pip-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    group.querySelectorAll('.pip-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                });
+            });
+        });
+    </script>
+    <script src="loader.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="mentor-3d.js"></script>
+    <script src="faq.js"></script>
+    <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('giveawayOverlay').classList.add('active');
+            }, 1500);
+            document.getElementById('giveawayClose').addEventListener('click', function () {
+                document.getElementById('giveawayOverlay').classList.remove('active');
+            });
+            document.getElementById('giveawayOverlay').addEventListener('click', function (e) {
+                if (e.target === this) this.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

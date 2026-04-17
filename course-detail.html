@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Pip Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="course-detail.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Initial Page Loader -->
+    <div class="page-loader">
+        <div class="emoji-rain"></div>
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="loader-code-bracket" d="M28 20 L12 40 L28 60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path class="loader-code-bracket" d="M52 20 L68 40 L52 60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path class="loader-code-slash" d="M46 16 L34 64" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+            <div class="loader-text">Pip Labs</div>
+            <div class="loader-sub">by Jayant Chaudhary</div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Page Transition Loader -->
+    <div class="transition-loader">
+        <div class="transition-spinner"></div>
+    </div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text"><span class="logo-brand">Pip Labs</span><span class="logo-sub">by Jayant Chaudhary</span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#offerings" class="nav-link">Services</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="btn-nav">Get Started</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="course-hero">
+        <div class="container">
+            <div class="course-hero-content">
+                <span class="course-tag" id="courseTag">CONSULTATION</span>
+                <h1 class="course-title" id="courseTitle">One to One Consultation</h1>
+                <p class="course-subtitle" id="courseSubtitle">Get personalized expert guidance tailored to your trading goals</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="course-details">
+        <div class="container">
+            <div class="course-grid">
+                <div class="course-main">
+                    <div class="course-section">
+                        <h2>About This Course</h2>
+                        <p id="courseDescription">Our one-to-one consultation service provides personalized guidance and expert advice tailored to your specific trading goals. Our professional mentors will guide you through trading strategies tailored to your financial goals.</p>
+                    </div>
+
+                    <div class="course-section">
+                        <h2>What You'll Learn</h2>
+                        <div class="features-list" id="featuresList">
+                            <div class="feature-item-detail">
+                                <div class="feature-icon-detail">✓</div>
+                                <div>
+                                    <h4>Expert Guidance</h4>
+                                    <p>Learn from experienced mentors with proven track records</p>
+                                </div>
+                            </div>
+                            <div class="feature-item-detail">
+                                <div class="feature-icon-detail">✓</div>
+                                <div>
+                                    <h4>Custom Strategies</h4>
+                                    <p>Develop personalized trading strategies tailored to your goals</p>
+                                </div>
+                            </div>
+                            <div class="feature-item-detail">
+                                <div class="feature-icon-detail">✓</div>
+                                <div>
+                                    <h4>Ongoing Support</h4>
+                                    <p>Continuous guidance and mentorship throughout your journey</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-sidebar">
+                    <div class="course-card">
+                        <div class="course-card-image" id="courseImage">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop" alt="Course">
+                        </div>
+                        <div class="course-card-content">
+                            <div class="course-info-item">
+                                <span class="info-label">Duration</span>
+                                <span class="info-value" id="courseDuration">Flexible</span>
+                            </div>
+                            <div class="course-info-item">
+                                <span class="info-label">Level</span>
+                                <span class="info-value" id="courseLevel">All Levels</span>
+                            </div>
+                            <div class="course-info-item">
+                                <span class="info-label">Format</span>
+                                <span class="info-value" id="courseFormat">1-on-1 Sessions</span>
+                            </div>
+                            <div class="course-info-item">
+                                <span class="info-label">Support</span>
+                                <span class="info-value">24/5 Available</span>
+                            </div>
+                            <a href="#" class="btn-enroll" id="getStartedBtn">PURCHASE NOW →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-section course-highlights-full">
+                    <h2>Course Highlights</h2>
+                    <div class="highlights-grid" id="highlightsGrid">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">📊</div>
+                            <h4>Professional Mentors</h4>
+                            <p>Learn from industry experts</p>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">💡</div>
+                            <h4>Trading Psychology</h4>
+                            <p>Master the mental game</p>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🎯</div>
+                            <h4>Custom Strategies</h4>
+                            <p>Personalized approach</p>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🔄</div>
+                            <h4>Direct Communication</h4>
+                            <p>Ongoing mentorship</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <div class="footer-brand-row">
+                <span class="footer-brand">Let's <span style="color:var(--accent-green);">Talk</span></span>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h5 class="footer-col-title">NAVIGATE</h5>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#offerings">Courses</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Why Us</a></li>
+                        <li><a href="index.html#testimonials">Mentors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">SOCIALS</h5>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                        <li><a href="#">Telegram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">LEGAL</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms &amp; Conditions</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 class="footer-col-title">CONTACT</h5>
+                    <ul>
+                        <li><a href="mailto:tradingtiers@gmail.com">tradingtiers@gmail.com</a></li>
+                        <li><a href="tel:+917428833927">+91 7428833927</a></li>
+                        <li><a href="tel:+919267904014">+91 9267904014</a></li>
+                        <li><a href="#">WhatsApp Us</a></li>
+                        <li><p>221, Ground Floor, Okhla Phase 3,<br>New Delhi, 110020</p></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; Jayant FX LLP. All Rights Reserved</p>
+                <p class="footer-tagline">&#9733; WE ARE <strong>PIP LABS</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script src="script.js"></script>
+    <script src="course-detail.js"></script>
+    <script src="loader.js"></script>
+    <script src="scroll-animations.js"></script>
+</body>
+</html>

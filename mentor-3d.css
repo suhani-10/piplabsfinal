@@ -1,0 +1,220 @@
+/* 3D Spatial Scroll Zoom Effect for Mentor Section */
+.mentor-section {
+    position: relative;
+    overflow: hidden;
+    perspective: 1500px;
+}
+
+.mentor-3d-space {
+    position: absolute;
+    top: 25%;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.trading-element {
+    position: absolute;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    color: var(--accent-green);
+    opacity: 0;
+    transform: translateZ(0) scale(0.5);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 30px rgba(127, 217, 87, 0.6), 0 0 60px rgba(127, 217, 87, 0.4);
+    white-space: nowrap;
+    letter-spacing: 2px;
+}
+
+.mentor-section.scrolling .trading-element {
+    animation: zoomIn 2.5s ease-out forwards;
+}
+
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: translateZ(-1500px) scale(0.1) rotateX(20deg);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateZ(150px) scale(2.5) rotateX(-10deg);
+    }
+}
+
+/* Different positions and delays for elements */
+.trading-element:nth-child(1) {
+    top: 5%;
+    left: 10%;
+    font-size: 28px;
+    animation-delay: 0s;
+}
+
+.trading-element:nth-child(2) {
+    top: 15%;
+    right: 15%;
+    font-size: 36px;
+    animation-delay: 0.15s;
+}
+
+.trading-element:nth-child(3) {
+    top: 25%;
+    left: 5%;
+    font-size: 32px;
+    animation-delay: 0.3s;
+}
+
+.trading-element:nth-child(4) {
+    top: 35%;
+    right: 10%;
+    font-size: 40px;
+    animation-delay: 0.45s;
+}
+
+.trading-element:nth-child(5) {
+    top: 45%;
+    left: 20%;
+    font-size: 34px;
+    animation-delay: 0.6s;
+}
+
+.trading-element:nth-child(6) {
+    top: 55%;
+    right: 20%;
+    font-size: 30px;
+    animation-delay: 0.75s;
+}
+
+.trading-element:nth-child(7) {
+    top: 10%;
+    left: 50%;
+    font-size: 38px;
+    animation-delay: 0.9s;
+}
+
+.trading-element:nth-child(8) {
+    top: 65%;
+    left: 35%;
+    font-size: 32px;
+    animation-delay: 1.05s;
+}
+
+.trading-element:nth-child(9) {
+    top: 20%;
+    left: 75%;
+    font-size: 34px;
+    animation-delay: 1.2s;
+}
+
+.trading-element:nth-child(10) {
+    top: 50%;
+    right: 30%;
+    font-size: 36px;
+    animation-delay: 1.35s;
+}
+
+.trading-element:nth-child(11) {
+    top: 75%;
+    left: 15%;
+    font-size: 30px;
+    animation-delay: 1.5s;
+}
+
+.trading-element:nth-child(12) {
+    top: 85%;
+    right: 25%;
+    font-size: 34px;
+    animation-delay: 1.65s;
+}
+
+/* Mentor content stays above the effect */
+.mentor-header {
+    position: relative;
+    z-index: 10;
+}
+
+.mentor-showcase {
+    position: relative;
+    z-index: 10;
+}
+
+.mentor-section > .container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Parallax effect for mentor image */
+.mentor-card-inner {
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+.mentor-image {
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+}
+
+/* Mobile adjustments */
+@media (max-width: 968px) {
+    .mentor-3d-space {
+        top: 20%;
+        height: 80%;
+    }
+    
+    .trading-element {
+        font-size: 20px !important;
+    }
+    
+    @keyframes zoomIn {
+        0% {
+            opacity: 0;
+            transform: translateZ(-800px) scale(0.2);
+        }
+        40% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            transform: translateZ(80px) scale(1.8);
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .mentor-3d-space {
+        top: 15%;
+        height: 85%;
+    }
+    
+    .trading-element {
+        font-size: 16px !important;
+    }
+    
+    .trading-element:nth-child(even) {
+        left: 5%;
+        right: auto;
+    }
+    
+    .trading-element:nth-child(odd) {
+        right: 5%;
+        left: auto;
+    }
+    
+    @keyframes zoomIn {
+        0% {
+            opacity: 0;
+            transform: translateZ(-500px) scale(0.3);
+        }
+        40% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            transform: translateZ(50px) scale(1.5);
+        }
+    }
+}

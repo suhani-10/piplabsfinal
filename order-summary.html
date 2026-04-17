@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary - Pip Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .order-page {
+            min-height: 100vh;
+            background: var(--primary-bg);
+            padding: 120px 0 80px;
+        }
+
+        .order-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .order-success-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 36px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-check {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 16px rgba(111,184,74,0.5));
+        }
+
+        .order-success-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-bottom: 4px;
+        }
+
+        .order-success-text p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .order-wait-banner {
+            background: rgba(111, 184, 74, 0.08);
+            border: 2px solid var(--accent-green);
+            border-radius: 18px;
+            padding: 28px 32px;
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeInDown 0.7s ease 0.1s both;
+        }
+
+        .order-wait-banner h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .order-wait-banner p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .order-wait-banner strong {
+            color: var(--text-primary);
+        }
+
+        .order-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(111, 184, 74, 0.2);
+            border-radius: 22px;
+            padding: 36px;
+            animation: fadeInDown 0.7s ease 0.2s both;
+        }
+
+        .order-card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .order-underline {
+            width: 50px;
+            height: 3px;
+            background: var(--accent-green);
+            border-radius: 2px;
+            margin-bottom: 28px;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(111, 184, 74, 0.08);
+            gap: 16px;
+        }
+
+        .order-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+
+        .order-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        .order-row--total .order-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .order-row--total .order-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-green);
+        }
+
+        .order-divider {
+            height: 1px;
+            background: rgba(111, 184, 74, 0.15);
+            margin: 8px 0;
+        }
+
+        .order-email-note {
+            margin-top: 28px;
+            padding: 18px 22px;
+            background: rgba(111, 184, 74, 0.05);
+            border: 1px solid rgba(111, 184, 74, 0.15);
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .order-email-note strong {
+            color: var(--accent-green);
+        }
+
+        .order-home-btn {
+            display: block;
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px;
+            background: var(--accent-green);
+            color: #000;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            animation: fadeInDown 0.7s ease 0.3s both;
+        }
+
+        .order-home-btn:hover {
+            background: #8FE967;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(127, 217, 87, 0.3);
+        }
+
+        @media (max-width: 640px) {
+            .order-page { padding: 100px 0 60px; }
+            .order-card { padding: 24px 20px; }
+            .order-wait-banner { padding: 22px 20px; }
+            .order-wait-banner h2 { font-size: 18px; }
+            .order-success-text h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text"><span class="logo-brand">Pip Labs</span><span class="logo-sub">by Jayant Chaudhary</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="order-page">
+        <div class="order-container">
+
+            <div class="order-success-badge">
+                <svg class="order-check" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" fill="#6FB84A"/>
+                    <path d="M25 40 L35 50 L55 30" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="order-success-text">
+                    <h1>Payment Successful!</h1>
+                    <p>Thank you for your purchase. Your order is being processed.</p>
+                </div>
+            </div>
+
+            <div class="order-wait-banner">
+                <h2>⏳ Please Wait Up to 10 Minutes</h2>
+                <p>Our team is verifying your payment. Once approved, you will receive <strong>instant access</strong> to your course directly to your registered email address. Please keep an eye on your inbox (and spam folder).</p>
+            </div>
+
+            <div class="order-card">
+                <div class="order-card-title">Order Summary</div>
+                <div class="order-underline"></div>
+
+                <div class="order-row">
+                    <span class="order-label">Full Name</span>
+                    <span class="order-value" id="os-name">—</span>
+                </div>
+                <div class="order-row">
+                    <span class="order-label">Email</span>
+                    <span class="order-value" id="os-email">—</span>
+                </div>
+                <div class="order-row">
+                    <span class="order-label">Phone</span>
+                    <span class="order-value" id="os-phone">—</span>
+                </div>
+                <div class="order-divider"></div>
+                <div class="order-row">
+                    <span class="order-label">Service</span>
+                    <span class="order-value" id="os-service">—</span>
+                </div>
+                <div class="order-row">
+                    <span class="order-label">Package</span>
+                    <span class="order-value" id="os-package">—</span>
+                </div>
+                <div class="order-row">
+                    <span class="order-label">Payment Method</span>
+                    <span class="order-value" id="os-method">—</span>
+                </div>
+                <div class="order-divider"></div>
+                <div class="order-row order-row--total">
+                    <span class="order-label">Amount Paid</span>
+                    <span class="order-value" id="os-amount">—</span>
+                </div>
+
+                <div class="order-email-note">
+                    Access will be sent to <strong id="os-email-inline">your email</strong> within 10 minutes of payment approval.
+                </div>
+            </div>
+
+            <a href="index.html" class="order-home-btn">← BACK TO HOME</a>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const set = (id, key) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = params.get(key) || '—';
+        };
+        set('os-name',    'name');
+        set('os-email',   'email');
+        set('os-phone',   'phone');
+        set('os-service', 'service');
+        set('os-package', 'package');
+        set('os-amount',  'amount');
+
+        const method = params.get('method') || '—';
+        document.getElementById('os-method').textContent = method.replace('crypto-', '').toUpperCase();
+
+        const email = params.get('email') || 'your email';
+        document.getElementById('os-email-inline').textContent = email;
+    </script>
+</body>
+</html>
